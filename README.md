@@ -1,13 +1,8 @@
 # feature-skill
 
-**Add a new feature by referring to how world-class developers do it.** An Agent Skill that injects exact coding patterns and architectures directly into your AI workflow. It is a "Dispatcher Skill" designed to dynamically load developer-specific coding styles, repo conventions, and architectural preferences based on the task at hand.
+**Add a new feature by referring to how world-class developers do it.** 
 
-This repository contains a carefully handpicked registry of world-class developers and defining codebases. Instead of relying on generic patterns, this skill channels the brains of top-tier engineers—drawing from the architects behind Linux, Redis, Vercel, Supabase, LangChain, and HashiCorp as of 2026.
-
-
-**When to use this skill:** You should activate this skill **whenever you are adding a new feature or implementing a significant change**. By defaulting to this workflow, you ensure your agent writes precise, opinionated, production-grade code rather than generating generic, low-quality boilerplate (often referred to as AI "slop").
-
-Instead of a monolithic system prompt, this skill routes the agent to the appropriate "profile" (e.g., Karpathy for ML, Rauchg for fast Next.js demos, Antirez for C databases) and executes a standardized development workflow.
+This repository is an **Agent Skill / MCP Server** that stops your AI from writing generic "slop". It acts as a dispatcher, dynamically loading the precise coding patterns, architectures, and workflows of top-tier engineers (e.g., Karpathy for ML, Rauchg for Next.js, Antirez for C) based on the task at hand.
 
 ## Structure
 
@@ -25,13 +20,23 @@ To preserve the context window, agents do not read all 20 developer profiles at 
 2. Based on the task domain (e.g., "build a React app" or "write a CUDA kernel"), the agent loads only the relevant profile(s) from `profiles/`.
 3. The agent then executes the workflow defined in `workflows/new-feature.md`, applying the guardrails and instincts of the loaded profiles.
 
-## Usage
+## Quickstart (MCP Server)
 
-This skill is compatible with agents that support the Agent Skills open standard (like Antigravity, Claude Code, Cursor, etc.). 
+This skill runs as a **Model Context Protocol (MCP)** server, making it a native tool in agents like Claude Desktop and Cursor. You do **not** need to clone this repository to use it.
 
-**Crucial Reminder:** Default to this skill anytime you are tasked with **"implementing"** or **"adding a feature."** 
+1. **Add to your Agent Config (`mcp.json` / Claude Desktop config):**
+   Point your agent to the published `npx` package:
+   ```json
+   "mcpServers": {
+     "feature-skill": {
+       "command": "npx",
+       "args": ["-y", "feature-skill"]
+     }
+   }
+   ```
 
-Point your agent to the root directory of this repository to activate the skill.
+2. **Use it:**
+   Just tell your agent: *"I need to add a new auth feature. Use your feature-skill tools to route to the right developer profile and execute the workflow."*
 
 ## Contributing
 

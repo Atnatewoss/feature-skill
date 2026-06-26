@@ -1,10 +1,21 @@
 {
   "name": "feature-skill",
   "version": "1.0.0",
-  "description": "**Add a new feature by referring to how world-class developers do it.** An Agent Skill that injects exact coding patterns and architectures directly into your AI workflow. It is a \"Dispatcher Skill\" designed to dynamically load developer-specific coding styles, repo conventions, and architectural preferences based on the task at hand.",
+  "description": "An MCP server that injects the exact coding patterns of world-class developers into your AI workflow. Add a new feature by referring to how top engineers do it.",
   "main": "build/index.js",
+  "bin": {
+    "feature-skill": "build/index.js"
+  },
+  "files": [
+    "build",
+    "profiles",
+    "workflows",
+    "registry-skills",
+    "SKILL.md"
+  ],
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build",
     "start": "node build/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -12,9 +23,17 @@
     "type": "git",
     "url": "git+https://github.com/Atnatewoss/feature-skill.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "agent-skill",
+    "ai",
+    "coding-patterns",
+    "developer-profiles",
+    "feature-development"
+  ],
+  "author": "Atnatewoss",
+  "license": "MIT",
   "type": "module",
   "bugs": {
     "url": "https://github.com/Atnatewoss/feature-skill/issues"
